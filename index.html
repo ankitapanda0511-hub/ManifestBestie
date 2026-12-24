@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ManifestBestie — Subliminal Studio, Technomancy &amp; Unfiltered AI Bestie</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --cream-2: #f3efe9;
+      --sage: #5c7c66;
+      --sage-light: #e6efe9;
+      --sage-dark: #435e4b;
+      --border: #e5dfd5;
+      --text: #2c2a29;
+      --muted: #7c756d;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'Georgia', 'Inter', system-ui, serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.65; }
+    header { background: var(--surface); padding: 34px 16px 24px; text-align: center; border-bottom: 1px solid var(--border); }
+    header h1 { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.5px; color: var(--sage-dark); }
+    header p { margin: 6px auto 12px; color: var(--muted); font-family: 'Inter', system-ui, sans-serif; font-size: 14px; max-width: 580px; }
+    .count-pill { display: inline-block; background: var(--sage-light); color: var(--sage-dark); font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+    .tab-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; background: rgba(250,248,245,0.95); backdrop-filter: blur(8px); padding: 12px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); font-family: 'Inter', system-ui, sans-serif; }
+    .tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 8px 13px; font-size: 12.5px; font-weight: 600; border-radius: 999px; cursor: pointer; transition: 0.2s; }
+    .tab-btn:hover { border-color: var(--sage); color: var(--sage-dark); }
+    .tab-btn.active { background: var(--sage); color: #ffffff; border-color: var(--sage); }
+    main { max-width: 760px; margin: 26px auto; padding: 0 16px; }
+    .card { background: var(--surface); padding: 22px; margin-bottom: 20px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(44,42,41,0.03); }
+    .card h2 { margin-top: 0; font-size: 19px; color: var(--sage-dark); font-weight: 600; }
+    .pill { display: inline-block; font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; background: var(--sage-light); color: var(--sage-dark); }
+    textarea, input, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; font-family: 'Inter', system-ui, sans-serif; margin-bottom: 10px; }
+    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--sage); background: #ffffff; }
+    button.btn { background: var(--sage); color: #ffffff; border: none; padding: 10px 16px; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; font-weight: 600; border-radius: 999px; cursor: pointer; margin: 4px 5px 4px 0; transition: 0.15s; }
+    button.btn:hover { background: var(--sage-dark); }
+    button.btn.sec { background: var(--cream-2); color: var(--text); border: 1px solid var(--border); }
+    .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: 'Inter', sans-serif; font-size: 13px; color: var(--muted); margin: 7px 0; }
+    .slider-row input[type=range] { flex: 1; margin: 0; accent-color: var(--sage); }
+    .result-box { margin-top: 12px; padding: 13px 15px; background: var(--cream-2); border-left: 3px solid var(--sage); border-radius: 10px; font-size: 14px; color: var(--text); white-space: pre-line; font-family: 'Inter', sans-serif; }
+    .guide-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; margin-bottom: 10px; font-family: 'Inter', sans-serif; font-size: 13.5px; }
+    .guide-box strong { color: var(--sage-dark); }
+    .oracle-card { text-align: center; padding: 22px 18px; background: linear-gradient(180deg, #ffffff 0%, #f3efe9 100%); border: 1px solid var(--border); border-radius: 14px; margin-top: 12px; }
+    .wish-item { padding: 10px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; font-family: 'Inter', sans-serif; font-size: 13.5px; }
+    .big-num { font-size: 44px; font-weight: 700; color: var(--sage-dark); margin: 8px 0; font-family: 'Inter', sans-serif; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .altar-stage { min-height: 76px; background: var(--cream-2); border: 1px dashed var(--sage); border-radius: 12px; padding: 14px; text-align: center; font-size: 28px; letter-spacing: 8px; margin: 10px 0; }
+    @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(92,124,102,0.45); } 70% { box-shadow: 0 0 0 18px rgba(92,124,102,0); } 100% { box-shadow: 0 0 0 0 rgba(92,124,102,0); } }
+    .charging-active { animation: pulseGlow 1.8s infinite; border: 2px solid var(--sage) !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🦢 ManifestBestie</h1>
+    <p>custom subliminal engine, robotic &amp; revision tools, geometric sigils, water charger, moon &amp; planetary timing &amp; unfiltered AI bestie</p>
+    <div class="count-pill">✨ <span id="sub-count">1</span> intentions, sigils &amp; subliminals manifested</div>
+  </header>
+
+  <nav class="tab-bar">
+    <button id="btn-sub" class="tab-btn active" onclick="switchTab('sub')">🎧 Subliminal Studio</button>
+    <button id="btn-robot" class="tab-btn" onclick="switchTab('robot')">🔁 Robotic &amp; Revision</button>
+    <button id="btn-altar" class="tab-btn" onclick="switchTab('altar')">🕯️ Sigils, Water &amp; 369</button>
+    <button id="btn-oracle" class="tab-btn" onclick="switchTab('oracle')">🌙 Moon, Herbs &amp; Oracle</button>
+    <button id="btn-ai" class="tab-btn" onclick="switchTab('ai')">🤍 Unfiltered AI Bestie</button>
+  </nav>
+
+  <main>
+    <div id="tab-oracle" class="tab-section" style="display:none;">
+      <div class="card" style="text-align:center;">
+        <span class="pill">LIVE COSMIC TIMING &amp; DIVINATION</span>
+        <h2>1. Tonight's Moon Phase &amp; Planetary Day Ruler</h2>
+        <div id="cosmic-display" class="guide-box" style="text-align:center; background:var(--cream-2);"></div>
+        <button class="btn" onclick="pullOracle()">🔮 Pull Tarot &amp; Angel Sign</button>
+        <button class="btn sec" onclick="swingPendulum()">📿 Ask Yes/No Pendulum</button>
+        <button class="btn sec" onclick="pullBibliomancy()">📖 Bibliomancy Sign</button>
+        <div id="oracle-output" class="oracle-card">
+          <div style="font-size:28px; margin-bottom:6px;">🦢 1111</div>
+          <strong>The Threshold of Alignment</strong>
+          <p style="font-size:14px; color:var(--muted); margin-top:6px;">Tap any divination button above for an instant sign, pendulum answer, or tarot pull.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill">CLOSET-WITCH PANTRY &amp; GLAMOUR VAULT</span>
+        <h2>2. Everyday Kitchen Correspondences &amp; Glamour Magic</h2>
+        <input type="text" id="herb-search" onkeyup="filterHerbs()" placeholder="Search kitchen items (e.g., cinnamon, salt, sugar, rosemary, bay leaf, tea)...">
+        <div class="guide-box herb-item"><strong>🌿 Bay Leaf:</strong> Write wishes &amp; burn safely (or use our digital burn) for fast manifestation &amp; detachment.</div>
+        <div class="guide-box herb-item"><strong>🍂 Cinnamon:</strong> Blow a pinch through your front door on the 1st of the month, or stir into coffee/tea clockwise for fast luck &amp; magnetism.</div>
+        <div class="guide-box herb-item"><strong>🧂 Salt &amp; Black Pepper:</strong> Grounding, energetic shielding &amp; banishing negativity/evil eye—no smoke required.</div>
+        <div class="guide-box herb-item"><strong>🍯 Sugar / Honey:</strong> Sweetening situations, self-love, and attracting kind people &amp; smooth results.</div>
+        <div class="guide-box herb-item"><strong>✨ Glamour Magic &amp; Lullaby Method:</strong> Charge your daily moisturizer, lip balm, or jewelry with a sigil; loop one 3-word phrase ("Isn't it wonderful?") as you fall asleep (Neville's SATS).</div>
+      </div>
+    </div>
+
+    <div id="tab-ai" class="tab-section" style="display:none;">
+      <div class="card">
+        <span class="pill">ZERO-JUDGMENT BESTIE ENERGY</span>
+        <h2>1. Unfiltered AI Scripting &amp; Witchy Bestie</h2>
+        <p style="font-size:13.5px; color:var(--muted); font-family:'Inter',sans-serif;">Tell your bestie literally ANY desire (MTF/unisex body alignment, physical shifts, crush, grades, luck)—she generates detailed anatomical + hyperbolic subliminals, vivid 369 scripts, or closet-witch glamour rituals with zero judgment.</p>
+        <select id="bestie-style">
+          <option value="affs">🎧 10 Detailed + Hyperbolic Subliminal Affirmations</option>
+          <option value="script">✍️ Vivid Present-Tense 369 &amp; Inner-Conversation Script</option>
+          <option value="witch">🕯️ No-Smoke Closet-Witch Glamour / Moon Ritual</option>
+          <option value="hype">🥂 Unfiltered Delulu Hypeman Pep Talk</option>
+        </select>
+        <textarea id="bestie-input" rows="3" placeholder="Tell me what we're manifesting today..."></textarea>
+        <button class="btn" onclick="askBestie()">✨ Manifest With Bestie</button>
+        <div id="bestie-output" class="result-box" style="display:none;"></div>
+      </div>
+    </div>
+  </main>
+
+  <div style="text-align:center; padding:24px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--border); margin-top:30px; font-family:'Inter',sans-serif;">
+    <strong>ManifestBestie</strong> — your private, judgment-free subliminal &amp; baby witch sanctuary.
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
