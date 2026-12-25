@@ -63,8 +63,143 @@
     <button id="btn-oracle" class="tab-btn" onclick="switchTab('oracle')">🌙 Moon, Herbs &amp; Oracle</button>
     <button id="btn-ai" class="tab-btn" onclick="switchTab('ai')">🤍 Unfiltered AI Bestie</button>
   </nav>
+    <div id="tab-sub" class="tab-section">
+      <div class="card">
+        <span class="pill">4-LAYER SUBCONSCIOUS ENGINE</span>
+        <h2>1. Custom Subliminal Builder &amp; Frequency Mixer</h2>
+        <p style="font-size:13.5px; color:var(--muted); font-family:'Inter',sans-serif;">Type your desires (one per line). Toggle the 4-Layer Stacker to automatically multiply each desire into <strong>"I am"</strong>, <strong>"You are"</strong>, <strong>"Why am I..." (Askfirmations)</strong>, and <strong>"I allow..."</strong> layers.</p>
+        <textarea id="aff-input" rows="4" placeholder="I am stepping into my dream body effortlessly.&#10;Every cell in my body aligns with my exact desires.&#10;I radiate magnetic, undeniable beauty and confidence.&#10;Everything always works out in my favor."></textarea>
 
-  <main>
+        <div class="grid-2">
+          <select id="freq-select" onchange="updateAudioLevels()">
+            <option value="528">✨ 528Hz — Transformation &amp; Glow-Up</option>
+            <option value="432">🌿 432Hz — Deep Peace &amp; Grounding</option>
+            <option value="639">🌸 639Hz — Magnetism &amp; Self-Love</option>
+            <option value="888">🍀 888Hz — Abundance &amp; Insane Luck</option>
+          </select>
+          <select id="binaural-select" onchange="updateAudioLevels()">
+            <option value="0">🎧 Binaural Wave: Off (Pure Solfeggio)</option>
+            <option value="6">🌙 6Hz Theta — SATS Hypnotic State</option>
+            <option value="40">⚡ 40Hz Gamma — Focus &amp; Neuroplasticity</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <select id="stack-mode">
+            <option value="4layer">🧠 4-Layer Stacker (I am + You are + Why am I + I allow)</option>
+            <option value="raw">📝 Exact Lines Only (No Auto-Multiplying)</option>
+          </select>
+          <select id="sleep-timer">
+            <option value="0">⏱️ Sleep Timer: Infinite Loop</option>
+            <option value="15">⏱️ Auto-Stop in 15 Mins</option>
+            <option value="30">⏱️ Auto-Stop in 30 Mins</option>
+            <option value="60">⏱️ Auto-Stop in 60 Mins</option>
+          </select>
+        </div>
+
+        <div class="slider-row">
+          <span>🌧️ Rain / Brown Noise</span>
+          <input type="range" id="rain-vol" min="0" max="1" step="0.05" value="0.45" oninput="updateAudioLevels()">
+        </div>
+        <div class="slider-row">
+          <span>🔔 Frequency Tone</span>
+          <input type="range" id="tone-vol" min="0" max="0.25" step="0.01" value="0.05" oninput="updateAudioLevels()">
+        </div>
+        <div class="slider-row">
+          <span>🤫 Whisper Volume (0.01 = Near-Silent)</span>
+          <input type="range" id="voice-vol" min="0.01" max="0.8" step="0.01" value="0.10">
+        </div>
+
+        <button class="btn" onclick="startSubliminal()">▶ Play My Subliminal</button>
+        <button class="btn sec" onclick="stopSubliminal()">⏹ Stop Audio</button>
+        <div id="sub-status" class="result-box" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <span class="pill">UNFILTERED ONE-TAP PACKS</span>
+        <h2>2. Instant Formula Presets &amp; Built-In Booster</h2>
+        <button class="btn sec" onclick="loadPreset('booster')">🚀 Subliminal Booster (Fast Results)</button>
+        <button class="btn sec" onclick="loadPreset('glow')">🦢 Dream Body &amp; Glamour</button>
+        <button class="btn sec" onclick="loadPreset('mtf')">🌸 MTF / Feminine Alignment</button>
+        <button class="btn sec" onclick="loadPreset('unisex')">⚡ Unisex / Androgynous Aura</button>
+        <button class="btn sec" onclick="loadPreset('luck')">🍀 Insane Luck &amp; Academic Weapon</button>
+      </div>
+    </div>
+
+    <div id="tab-robot" class="tab-section" style="display:none;">
+      <div class="card" style="text-align:center;">
+        <span class="pill">ROBOTIC AFFIRMING &amp; 21-DAY LOYALTY</span>
+        <h2>1. Robotic Affirming Tapper + Loyalty Streak</h2>
+        <p style="font-size:13.5px; color:var(--muted); font-family:'Inter',sans-serif;">Repeat one core affirmation without overthinking until you hit 100 reps, and log your daily consistency streak.</p>
+        <input type="text" id="robot-aff" placeholder="e.g., Everything always works out in my favor effortlessly.">
+        <div id="tap-count" class="big-num">0 / 100</div>
+        <button class="btn" onclick="tapAffirm()" style="padding:13px 26px; font-size:14.5px;">✨ Tap +1 Rep</button>
+        <button class="btn sec" onclick="resetTap()">Reset Reps</button>
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-family:'Inter',sans-serif; font-size:13.5px;">
+          <strong>21-Day Playlist Loyalty Streak:</strong> <span id="streak-num">0</span> / 21 Days
+          <button class="btn sec" onclick="logStreak()" style="margin-left:8px; padding:6px 12px;">+1 Day Completed</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill">NEVILLE GODDARD REVISION</span>
+        <h2>2. Rewrite a Memory (Revision Tool)</h2>
+        <p style="font-size:13.5px; color:var(--muted); font-family:'Inter',sans-serif;">Type an awkward moment, bad test, or dysphoric trigger from today—then rewrite how you wish it went and seal the revised memory.</p>
+        <input type="text" id="rev-old" placeholder="What happened that bothered you today?">
+        <textarea id="rev-new" rows="2" placeholder="Rewrite it in present/past tense as if it went 100% in your favor..."></textarea>
+        <button class="btn" onclick="sealRevision()">🕊️ Dissolve Old &amp; Seal Revised Memory</button>
+        <div id="rev-output" class="result-box" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <span class="pill">FLUSH &amp; PURGE RESET</span>
+        <h2>3. 432Hz + 6Hz Theta Subliminal Flush &amp; Grounding</h2>
+        <p style="font-size:13.5px; color:var(--muted); font-family:'Inter',sans-serif;">Feeling playlist fatigue, headaches, or emotional "purge" overwhelm? Run a pure 432Hz + Theta grounding flush.</p>
+        <button class="btn" onclick="startFlush()">🌿 Play 432Hz Cleansing Flush</button>
+        <button class="btn sec" onclick="stopSubliminal()">⏹ Stop</button>
+      </div>
+    </div>
+
+    <div id="tab-altar" class="tab-section" style="display:none;">
+      <div class="card" style="text-align:center;">
+        <span class="pill">TECHNOMANCY SIGIL GENERATOR &amp; WATER CHARGER</span>
+        <h2>1. Draw Custom Sigil &amp; Charge Water / Skincare</h2>
+        <p style="font-size:13.5px; color:var(--muted); font-family:'Inter',sans-serif;">Type your wish—we strip duplicate letters and draw your personal geometric sigil. Place water, tea, or moisturizer next to your screen and pulse-charge it for 60 seconds.</p>
+        <input type="text" id="sigil-text" placeholder="e.g., I am glowing, aligned, and magnetic">
+        <button class="btn" onclick="drawSigil()">✒️ Generate Sigil</button>
+        <button class="btn sec" onclick="chargeWater()">💧 60s Water / Skincare Charge</button>
+        <button class="btn sec" onclick="downloadSigil()">⬇️ Save PNG</button>
+        <div style="margin-top:14px;">
+          <canvas id="sigil-canvas" width="220" height="220" style="background:#ffffff; border:1px solid var(--border); border-radius:16px;"></canvas>
+        </div>
+        <div id="charge-status" class="result-box" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <span class="pill">CLOSET-WITCH TECHNOMANCY ALTAR</span>
+        <h2>2. Digital Altar, Virtual Candle &amp; Bay Leaf Release</h2>
+        <div style="text-align:center;">
+          <button class="btn sec" onclick="addAltarItem('🕯️')">+ Candle</button>
+          <button class="btn sec" onclick="addAltarItem('🌿')">+ Rosemary</button>
+          <button class="btn sec" onclick="addAltarItem('💎')">+ Rose Quartz</button>
+          <button class="btn sec" onclick="addAltarItem('🦢')">+ Swan</button>
+          <button class="btn sec" onclick="addAltarItem('🌙')">+ Moon</button>
+          <button class="btn sec" onclick="clearAltar()">Clear Altar</button>
+        </div>
+        <div id="altar-stage" class="altar-stage">🕯️ 🌿 🦢</div>
+        <input type="text" id="wish-input" onkeypress="if(event.key==='Enter') addWish()" placeholder="Write a wish on a virtual bay leaf...">
+        <button class="btn" onclick="addWish()">🌿 Seal Into Wish Jar</button>
+        <button class="btn sec" onclick="burnLeaf()">🔥 Burn Bay Leaf &amp; Detach</button>
+        <div id="burn-msg" class="result-box" style="display:none;"></div>
+        <div id="wish-list" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <span class="pill">TESLA 3-6-9 &amp; INNER CONVERSATIONS</span>
+        <h2>3. Offline 3-6-9 &amp; Inner-Conversation Journal</h2>
+        <textarea id="journal-369" rows="5" onkeyup="save369()" placeholder="Write your 3-6-9 script or an imagined conversation where someone compliments your glow-up/results... (Saves privately in your browser)"></textarea>
+      </div>
+    </div>
     <div id="tab-oracle" class="tab-section" style="display:none;">
       <div class="card" style="text-align:center;">
         <span class="pill">LIVE COSMIC TIMING &amp; DIVINATION</span>
@@ -117,3 +252,5 @@
   <script src="./script.js"></script>
 </body>
 </html>
+
+  <main>
